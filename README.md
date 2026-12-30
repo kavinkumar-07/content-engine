@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/wide-white.svg">
+  <img src="brand/logo/wide-ink.svg" alt="Kavinkumar M" height="56">
+</picture>
+
 # Content Engine
 
 **Real engineering experiments, turned into short videos.**
@@ -22,8 +27,9 @@ I take a question engineers argue about, measure the answer, and explain the res
 | Folder | What it holds |
 |---|---|
 | [`experiments/`](experiments/) | One folder per experiment: the code, the raw results and what they show |
+| [`brand/`](brand/) | Kay, the logo and host of the videos, with the colours, poses and the code that draws them |
 
-The video templates and brand files will be added as they are built.
+The video templates will be added as they are built.
 
 ## Who's behind it
 
