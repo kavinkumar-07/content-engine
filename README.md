@@ -28,8 +28,7 @@ I take a question engineers argue about, measure the answer, and explain the res
 |---|---|
 | [`experiments/`](experiments/) | One folder per experiment: the code, the raw results and what they show |
 | [`brand/`](brand/) | Kay, the logo and host of the videos, with the colours, poses and the code that draws them |
-
-The video templates will be added as they are built.
+| [`video/`](video/) | The videos, built in code, with the tools and sounds they use |
 
 ## Who's behind it
 

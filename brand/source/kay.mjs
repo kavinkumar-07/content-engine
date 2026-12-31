@@ -19,14 +19,15 @@ const JOINT = { x: 46, y: 50, r: 9.5 };
 // The stroke rounds every corner by the same amount.
 const paint = (c) => `fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"`;
 
-export function eyes({ color = colors.white, look = [0, 0], mood = 'open' } = {}) {
+// lid closes the open and wide eyes smoothly: 1 is open, 0 is shut.
+export function eyes({ color = colors.white, look = [0, 0], mood = 'open', lid = 1 } = {}) {
   const y = 30 + look[1];
   return [21, 35].map((x0) => {
     const x = x0 + look[0];
-    if (mood === 'wide') return `<circle cx="${x}" cy="${y}" r="6.3" fill="${color}"/>`;
+    if (mood === 'wide') return lid === 1 ? `<circle cx="${x}" cy="${y}" r="6.3" fill="${color}"/>` : `<ellipse cx="${x}" cy="${y}" rx="6.3" ry="${Math.max(1.6, 6.3 * lid)}" fill="${color}"/>`;
     if (mood === 'happy') return `<path d="M${x - 4.2} ${y + 3}Q${x} ${y - 9} ${x + 4.2} ${y + 3}" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round"/>`;
     if (mood === 'shut') return `<path d="M${x - 4.4} ${y}H${x + 4.4}" stroke="${color}" stroke-width="3.6" stroke-linecap="round"/>`;
-    return `<ellipse cx="${x}" cy="${y}" rx="5" ry="7" fill="${color}"/>`;
+    return `<ellipse cx="${x}" cy="${y}" rx="5" ry="${Math.max(1.6, 7 * lid)}" fill="${color}"/>`;
   }).join('');
 }
 
@@ -35,11 +36,11 @@ export const logo = ({ color = colors.ink, eye = colors.white, face = true } = {
   `<path d="${WHOLE}" ${paint(color)}/>${face ? eyes({ color: eye }) : ''}`;
 
 // Kay in motion. arm, leg and tilt are degrees away from the logo.
-export function kay({ color = colors.ink, eye = colors.white, arm = 0, leg = 0, tilt = 0, look = [0, 0], mood = 'open' } = {}) {
+export function kay({ color = colors.ink, eye = colors.white, arm = 0, leg = 0, tilt = 0, look = [0, 0], mood = 'open', lid = 1 } = {}) {
   const limb = (d, deg) => `<path d="${d}" ${paint(color)} transform="rotate(${deg} ${JOINT.x} ${JOINT.y})"/>`;
   return `<g transform="rotate(${tilt} 26 92)"><path d="${BODY}" ${paint(color)}/>` +
     `<circle cx="${JOINT.x}" cy="${JOINT.y}" r="${JOINT.r}" fill="${color}"/>` +
-    `${limb(ARM, arm)}${limb(LEG, leg)}${eyes({ color: eye, look, mood })}</g>`;
+    `${limb(ARM, arm)}${limb(LEG, leg)}${eyes({ color: eye, look, mood, lid })}</g>`;
 }
 
 // A stack of pages resting on Kay's level arm (use with arm: 48).

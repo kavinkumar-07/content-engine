@@ -1,0 +1,192 @@
+{
+  "celebration-applause-small": {
+    "seconds": 2.938,
+    "sync": 0,
+    "about": "A few people applauding warmly."
+  },
+  "celebration-confetti": {
+    "seconds": 2.05,
+    "sync": 0.166,
+    "about": "A burst of confetti: a soft puff, then tiny paper flakes falling."
+  },
+  "celebration-popper": {
+    "seconds": 0.953,
+    "sync": 0.01,
+    "about": "A party popper: a sharp pop and streamers rustling out."
+  },
+  "click-tap-soft": {
+    "seconds": 0.016,
+    "sync": 0.009,
+    "about": "A soft fingertip tap on glass."
+  },
+  "data-bar-grow": {
+    "seconds": 0.35,
+    "sync": 0.328,
+    "about": "A quick upward swish that lands on a tick: a bar growing to its value."
+  },
+  "data-number-land": {
+    "seconds": 0.233,
+    "sync": 0.011,
+    "about": "A woody knock with a small, bright ping: a number landing."
+  },
+  "data-tick": {
+    "seconds": 0.018,
+    "sync": 0.008,
+    "about": "A single soft, woody tick: one step of a number changing."
+  },
+  "foley-card-touch": {
+    "seconds": 0.05,
+    "sync": 0.01,
+    "about": "A stiff card set down: a short, crisp tack."
+  },
+  "impact-deep-firm": {
+    "seconds": 1.145,
+    "sync": 0.01,
+    "about": "A deep, booming knock: a big object landing on a wooden stage."
+  },
+  "impact-heavy-firm": {
+    "seconds": 0.3,
+    "sync": 0.011,
+    "about": "A deep, weighty knock: a heavy object landing on a wooden floor."
+  },
+  "impact-heavy-soft": {
+    "seconds": 0.32,
+    "sync": 0.018,
+    "about": "A heavy, muffled thump: weight landing on something soft."
+  },
+  "impact-light-soft": {
+    "seconds": 0.166,
+    "sync": 0.012,
+    "about": "A light, muffled landing: something small dropping onto a cushion."
+  },
+  "impact-medium-firm": {
+    "seconds": 0.175,
+    "sync": 0.012,
+    "about": "A solid knock: a medium-sized object landing on wood."
+  },
+  "impact-medium-soft": {
+    "seconds": 0.21,
+    "sync": 0.013,
+    "about": "A soft, padded thud: something landing on fabric."
+  },
+  "move-bounce": {
+    "seconds": 0.926,
+    "sync": 0.011,
+    "about": "A rubber ball bouncing to rest: bonk, bonk, bonk-bonk-bonk."
+  },
+  "move-spin": {
+    "seconds": 1.138,
+    "sync": 0.007,
+    "about": "Something spinning fast, whirring up and winding down."
+  },
+  "move-spring": {
+    "seconds": 0.899,
+    "sync": 0,
+    "about": "A coiled spring flicked: a wobbling boing."
+  },
+  "notification-success-flourish": {
+    "seconds": 0.535,
+    "sync": 0,
+    "about": "A fast marimba run up to a high, ringing note: achieved."
+  },
+  "notification-success-sparkle": {
+    "seconds": 0.632,
+    "sync": 0,
+    "about": "A quick kalimba arpeggio up an octave, with a few glints: delight."
+  },
+  "pop-large-in": {
+    "seconds": 0.112,
+    "sync": 0.011,
+    "about": "A full, round pop with a little puff of air."
+  },
+  "pop-medium-bubble": {
+    "seconds": 0.126,
+    "sync": 0.011,
+    "about": "A clean bubble plip with a small one after it."
+  },
+  "pop-medium-in": {
+    "seconds": 0.06,
+    "sync": 0.011,
+    "about": "A round, friendly pop that lifts into place."
+  },
+  "pop-small-bubble": {
+    "seconds": 0.081,
+    "sync": 0.01,
+    "about": "A tiny water-bubble blip, light and quick."
+  },
+  "pop-small-in": {
+    "seconds": 0.04,
+    "sync": 0.01,
+    "about": "A tiny, bright pop that lifts as it appears."
+  },
+  "shimmer-short-soft": {
+    "seconds": 0.478,
+    "sync": 0.012,
+    "about": "A short shimmer: a few soft, glassy glints that ring out gently."
+  },
+  "shimmer-short-sparkle": {
+    "seconds": 0.53,
+    "sync": 0.012,
+    "about": "A short shimmer: a dense, tinkling sparkle, high and light."
+  },
+  "sting-playful-long": {
+    "seconds": 2.028,
+    "sync": 0.871,
+    "about": "A playful sting: plucked strings bouncing in like a ball, landing on a bright chord with a pop."
+  },
+  "sting-playful-short": {
+    "seconds": 1.237,
+    "sync": 0.131,
+    "about": "A playful sting: two plucks bounce into a bright pluck chord with a wood block and a bubble."
+  },
+  "sting-warm-short": {
+    "seconds": 1.672,
+    "sync": 0.107,
+    "about": "A warm marimba sting: a quick roll up into a rich, rounded chord."
+  },
+  "swish-medium": {
+    "seconds": 0.201,
+    "sync": 0.076,
+    "about": "A quick, clean swish through the air, with a little whistle."
+  },
+  "swish-soft": {
+    "seconds": 0.223,
+    "sync": 0.085,
+    "about": "A soft, thin swish: something light flicked past."
+  },
+  "tone-ding-mid": {
+    "seconds": 1.064,
+    "sync": 0,
+    "about": "A small bell's clear ding (C, middle)."
+  },
+  "tone-step-1": {
+    "seconds": 0.513,
+    "sync": 0,
+    "about": "Step 1 of 5: a soft marimba note (C), each one higher."
+  },
+  "tone-step-2": {
+    "seconds": 0.445,
+    "sync": 0,
+    "about": "Step 2 of 5: a soft marimba note (E), each one higher."
+  },
+  "tone-step-3": {
+    "seconds": 0.403,
+    "sync": 0,
+    "about": "Step 3 of 5: a soft marimba note (G), each one higher."
+  },
+  "tone-step-4": {
+    "seconds": 0.372,
+    "sync": 0,
+    "about": "Step 4 of 5: a soft marimba note (A), each one higher."
+  },
+  "tone-step-5": {
+    "seconds": 0.347,
+    "sync": 0,
+    "about": "Step 5 of 5: a soft marimba note (C), each one higher."
+  },
+  "transform-stretch": {
+    "seconds": 0.599,
+    "sync": 0,
+    "about": "Rubber stretching, squeaking higher as it tightens."
+  }
+}
