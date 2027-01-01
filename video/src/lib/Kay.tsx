@@ -1,17 +1,20 @@
 import React from 'react';
 import { colors, kay } from '../../../brand/source/kay.mjs';
+import { clamp, ease } from './motion';
 
 export type Pose = {
   x: number; y: number; scale: number; // where Kay's feet are, in pixels
   arm?: number; leg?: number; tilt?: number; squash?: number;
   look?: number[]; mood?: string; lid?: number; eye?: string;
+  bored?: number; // 0 to 1: heavy eyelids, for when Kay is not impressed
 };
 
 // Anything in `load` sits on Kay's arm and moves with it. It is drawn in Kay's own 100 x 100 space.
-export const Kay: React.FC<Pose & { load?: React.ReactNode }> = ({ x, y, scale, arm = 0, leg = 0, tilt = 0, squash = 0, look = [0, 0], mood = 'open', lid = 1, eye, load }) => (
+export const Kay: React.FC<Pose & { load?: React.ReactNode }> = ({ x, y, scale, arm = 0, leg = 0, tilt = 0, squash = 0, look = [0, 0], mood = 'open', lid = 1, eye, bored = 0, load }) => (
   <g transform={`translate(${x} ${y}) scale(${scale * (1 + squash * 0.7)} ${scale * (1 - squash)}) rotate(${tilt}) translate(-51 -92)`}>
     {load && <g transform={`rotate(${arm - LEVEL} 46 50)`}>{load}</g>}
     <g dangerouslySetInnerHTML={{ __html: kay({ arm, leg, look, mood, lid, eye }) }} />
+    {bored > 0 && <rect x={13 + look[0]} y={20 + look[1]} width={Math.min(29, 31 - look[0])} height={2.5 + bored * 14} fill={colors.ink} />}
   </g>
 );
 
@@ -43,6 +46,20 @@ export const Egg: React.FC<{ x: number; y: number; scale?: number; turn?: number
     {eyes > 0 && [-3.6, 3.6].map((e) => <ellipse key={e} cx={e + look} cy={-10.5} rx={2} ry={Math.max(0.4, 3 * eyes)} fill={colors.ink} />)}
   </g>
 );
+
+// What Kay thinks, in a bubble. x and y are the tip of the tail, `left` is how far the bubble reaches to the left of it.
+export const Says: React.FC<{ f: number; from: number; to: number; x: number; y: number; text: string; width: number; left?: number; size?: number; font: string }> = ({ f, from, to, x, y, text, width, left = 60, size = 60, font }) => {
+  const s = ease.back(clamp((f - from) / 8)) * (1 - ease.in(clamp((f - to + 5) / 5)));
+  if (f < from || f >= to) return null;
+  const h = size * 1.75;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-4 0L10 -44H62Z" fill={colors.white} />
+      <rect x={-left} y={-34 - h} width={width} height={h} rx={h * 0.4} fill={colors.white} />
+      <text x={width / 2 - left} y={-34 - h / 2 + size * 0.33} fontFamily={font} fontSize={size} fontWeight={800} textAnchor="middle" fill={colors.ink} letterSpacing="-0.02em">{text}</text>
+    </g>
+  );
+};
 
 export const Sweat: React.FC<{ f: number; from: number; x: number; y: number }> = ({ f, from, x, y }) => (
   <>

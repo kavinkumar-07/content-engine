@@ -1,0 +1,228 @@
+{
+  "run": 1,
+  "mode": "long",
+  "date": "2026-12-30",
+  "system": "You are a helpful assistant. Answer in two short paragraphs.",
+  "calls": [
+    {
+      "n": 1,
+      "question": "Why is the sky blue?",
+      "sent": 963,
+      "uncached": 2,
+      "cacheWrite": 961,
+      "cacheRead": 0,
+      "output": 202,
+      "model": "claude-haiku-5-5",
+      "answer": "The sky looks blue because of a process called Rayleigh scattering. Sunlight contains all colors of the visible spectrum, and as it passes through the atmosphere, it collides with gas molecules like nitrogen and oxygen. These molecules scatter shorter wavelengths, such as blue and violet, much more strongly than longer wavelengths like red and orange.\n\nAlthough violet light is scattered even more than blue, the sky appears blue for two reasons: the sun emits less violet light than blue, and our eyes are more sensitive to blue than violet. Together, these factors make the scattered light we see from every direction look blue."
+    },
+    {
+      "n": 2,
+      "question": "How does a QR code store information?",
+      "sent": 1200,
+      "uncached": 2,
+      "cacheWrite": 238,
+      "cacheRead": 960,
+      "output": 255,
+      "model": "claude-haiku-5-5",
+      "answer": "A QR code stores information as a grid of black and white squares called modules. Each module represents a bit, with dark usually meaning 1 and light meaning 0. The code encodes data by choosing one of a few modes, such as numeric, alphanumeric, or byte mode, and then converting the input into a binary string using the matching scheme. For example, byte mode stores each character as 8 bits.\n\nThe code also includes extra structure: three large finder patterns in the corners that let a scanner detect orientation, timing patterns that help it measure module spacing, and alignment patterns for correcting distortion. Error correction codes (Reed-Solomon) are added so the data can still be recovered even if part of the code is smudged or damaged, with up to about 30% of the code restorable depending on the chosen error correction level."
+    },
+    {
+      "n": 3,
+      "question": "What makes bread rise?",
+      "sent": 1489,
+      "uncached": 2,
+      "cacheWrite": 290,
+      "cacheRead": 1197,
+      "output": 276,
+      "model": "claude-haiku-5-5",
+      "answer": "Bread rises mainly because of yeast, a single-celled fungus that feeds on sugars in the dough. As it metabolizes these sugars, it produces carbon dioxide gas and ethanol. The gas forms tiny bubbles that get trapped in the gluten network, a stretchy protein structure formed when flour is mixed with water and kneaded. The gluten holds the bubbles in place, causing the dough to expand. Heat from baking then expands the trapped gas further, and the proteins and starches set into the airy structure we recognize as bread.\n\nSome breads rise without yeast, using chemical leavening agents like baking soda or baking powder, which react to release carbon dioxide. Sourdough relies on wild yeasts and bacteria from a starter culture. Temperature, kneading, and fermentation time all affect how much the dough rises."
+    },
+    {
+      "n": 4,
+      "question": "How does noise cancelling work in headphones?",
+      "sent": 1805,
+      "uncached": 2,
+      "cacheWrite": 317,
+      "cacheRead": 1486,
+      "output": 279,
+      "model": "claude-haiku-5-5",
+      "answer": "Noise-cancelling headphones work by producing sound that is the inverse of the surrounding noise, so the two cancel out through destructive interference. Tiny microphones on the outside of the earcups pick up ambient sound, such as the hum of an airplane engine. A processor analyzes that noise and generates an anti-noise signal with the same amplitude but opposite phase, which the speakers play alongside your music. When the anti-noise and the original noise meet at your eardrum, their pressure waves cancel.\n\nThis works best on steady, low-frequency sounds like engine drone or air conditioning, because the processor can predict and match them easily. Sudden or high-pitched sounds, like voices or clattering dishes, are harder to cancel. Many headphones also use passive noise isolation, where thick ear cushions physically block sound, and the two methods are combined for better results."
+    },
+    {
+      "n": 5,
+      "question": "Why do cats purr?",
+      "sent": 2118,
+      "uncached": 2,
+      "cacheWrite": 314,
+      "cacheRead": 1802,
+      "output": 258,
+      "model": "claude-haiku-5-5",
+      "answer": "Cats purr mainly through a rapid, rhythmic contraction of the muscles in the larynx, which causes the vocal folds to vibrate. The muscles contract and relax many times per second, typically around 25 to 150 times, and each contraction briefly opens and closes the glottis. This creates the low, steady rumbling sound, and it can happen both when a cat breathes in and when it breathes out.\n\nPurring is most often associated with contentment, such as when a cat is relaxed or being petted, but cats also purr when stressed, injured, or even while giving birth, so it is not always a sign of happiness. Researchers think purring may also serve as a self-soothing behavior or a way to communicate needs to humans, since kittens purr to signal their mother and many adult cats learn to purr to get attention."
+    },
+    {
+      "n": 6,
+      "question": "What happens when I type a web address and press enter?",
+      "sent": 2416,
+      "uncached": 2,
+      "cacheWrite": 299,
+      "cacheRead": 2115,
+      "output": 237,
+      "model": "claude-haiku-5-5",
+      "answer": "When you type a web address and press Enter, your browser first checks whether the input is a URL or a search query, then looks up the domain name (such as example.com) through DNS. Your computer asks a DNS resolver, which returns the server's IP address. If the browser has a cached copy of the page or the DNS result, it may skip some of these steps.\n\nNext, the browser opens a connection to that IP address, typically using TCP, and for secure sites (https) performs a TLS handshake to encrypt the connection and verify the server's certificate. It then sends an HTTP request asking for the page. The server responds with HTML, CSS, JavaScript, and images, which the browser downloads and uses to render the page on your screen, often requesting additional resources along the way."
+    },
+    {
+      "n": 7,
+      "question": "How do planes stay in the air?",
+      "sent": 2689,
+      "uncached": 2,
+      "cacheWrite": 274,
+      "cacheRead": 2413,
+      "output": 277,
+      "model": "claude-haiku-5-5",
+      "answer": "Planes stay in the air because of lift, a force generated by the wings as they move through the air. The wings are shaped as airfoils, with a curved upper surface and a flatter lower surface. As the wing moves forward, air flowing over the curved top has to travel a longer path and speeds up, which lowers the pressure above the wing. The higher pressure below the wing pushes it upward. The wing also tilts slightly upward at its leading edge (called angle of attack), which deflects air downward and, by Newton's third law, pushes the wing up.\n\nLift must balance the plane's weight, and engines provide the thrust needed to overcome drag and keep the wings moving through the air. Flaps and slats on the wings can be extended during takeoff and landing to create more lift at lower speeds. Once the plane has enough speed, lift exceeds weight and it climbs."
+    },
+    {
+      "n": 8,
+      "question": "Why does coffee keep people awake?",
+      "sent": 3004,
+      "uncached": 2,
+      "cacheWrite": 316,
+      "cacheRead": 2686,
+      "output": 281,
+      "model": "claude-haiku-5-5",
+      "answer": "Coffee keeps people awake mainly because of caffeine, a stimulant that blocks adenosine receptors in the brain. Adenosine is a chemical that builds up during waking hours and signals the brain that it's time to rest. It binds to receptors that slow nerve activity and promote drowsiness. Caffeine has a similar shape, so it fits into those receptors without activating them, effectively blocking adenosine from doing its job. The brain keeps firing more normally, and you feel more alert.\n\nCaffeine also indirectly increases the release of dopamine and adrenaline, which further boosts alertness and energy. Its effects typically peak within 30 to 60 minutes and can last several hours, with a half-life of about 5 to 6 hours in most adults. That's why drinking coffee late in the day can interfere with sleep, even if you don't feel jittery."
+    },
+    {
+      "n": 9,
+      "question": "How does a phone know where it is?",
+      "sent": 3321,
+      "uncached": 2,
+      "cacheWrite": 318,
+      "cacheRead": 3001,
+      "output": 332,
+      "model": "claude-haiku-5-5",
+      "answer": "A phone determines its location using several methods that it combines for accuracy. The primary one is GPS (Global Positioning System). GPS satellites orbit Earth and continuously broadcast signals containing their position and the exact time. The phone's receiver picks up signals from at least four satellites and measures how long each signal took to arrive. Since the signals travel at the speed of light, those travel times convert into distances, and the phone calculates its position where those distances intersect. Its internal clock is corrected using the extra satellite signal, which is why four satellites are needed.\n\nPhones also use Wi-Fi and cellular networks to speed up and refine location. Nearby Wi-Fi access points and cell towers have known locations in databases, so the phone can estimate its position from which ones it detects, which works indoors where GPS signals are weak. Motion sensors like the accelerometer and gyroscope help track movement between updates, and a magnetometer provides the compass direction. Together, these inputs let the phone pinpoint its location quickly and reliably."
+    },
+    {
+      "n": 10,
+      "question": "What is the difference between a virus and bacteria?",
+      "sent": 3694,
+      "uncached": 2,
+      "cacheWrite": 374,
+      "cacheRead": 3318,
+      "output": 334,
+      "model": "claude-haiku-5-5",
+      "answer": "Bacteria are single-celled living organisms that can reproduce on their own. They have their own cell structure, including a cell wall, cytoplasm, and ribosomes, and they carry out metabolism, which lets them grow and produce energy. Most bacteria are harmless or even helpful, such as those in your gut that aid digestion, though some cause diseases like strep throat or tuberculosis. Many bacterial infections can be treated with antibiotics, which target structures or processes specific to bacterial cells.\n\nViruses are much smaller and simpler. They consist of genetic material, either DNA or RNA, wrapped in a protein coat, and sometimes an outer lipid envelope. Viruses lack their own metabolism and cannot reproduce independently. They must infect a host cell and hijack its machinery to make copies of themselves. Because of this, antibiotics do not work against viruses. Treatments for viral infections include antivirals, vaccines that prepare the immune system in advance, and supportive care while the body fights the infection."
+    },
+    {
+      "n": 11,
+      "question": "How do databases find one row among millions so quickly?",
+      "sent": 4069,
+      "uncached": 2,
+      "cacheWrite": 376,
+      "cacheRead": 3691,
+      "output": 291,
+      "model": "claude-haiku-5-5",
+      "answer": "Databases avoid scanning every row by using indexes, most commonly B-tree structures. An index is a separate, sorted data structure that maps the values of a column (like a user ID) to the location of the matching row on disk. A B-tree organizes these keys in a balanced hierarchy of nodes, where each node holds many keys and pointers to child nodes. Because each level narrows the search by a large factor, finding one key among millions takes only a few steps, typically three or four disk reads. Without an index, the database would have to perform a full table scan, checking every row one by one.\n\nOther index types serve different needs. Hash indexes compute a hash of the key to jump directly to a bucket, which is very fast for exact matches but cannot handle range queries. The query planner decides which index to use by estimating costs from table statistics, and the database often keeps frequently accessed pages in memory so that most lookups never touch the disk at all."
+    },
+    {
+      "n": 12,
+      "question": "Why do we dream?",
+      "sent": 4393,
+      "uncached": 2,
+      "cacheWrite": 325,
+      "cacheRead": 4066,
+      "output": 294,
+      "model": "claude-haiku-5-5",
+      "answer": "Scientists don't have a single settled answer, but several theories have substantial support. Dreams occur mostly during REM (rapid eye movement) sleep, a stage when brain activity resembles waking levels, which may help explain why dreams feel so vivid. One popular idea is that dreaming helps with memory consolidation, where the brain sorts through the day's experiences, strengthens important connections, and discards less useful information.\n\nOther theories suggest dreams help with emotional regulation, allowing the brain to process stressful or emotional memories in a lower-stakes setting. Some researchers propose the threat-simulation idea, that dreams rehearse dangerous situations and prepare us to respond to them. Others view dreams as a byproduct of the brain's activity during sleep, with the mind constructing a narrative from random neural firing. Each theory has evidence behind it, and the answer may involve more than one of these functions."
+    },
+    {
+      "n": 13,
+      "question": "How does a fridge keep things cold?",
+      "sent": 4725,
+      "uncached": 2,
+      "cacheWrite": 333,
+      "cacheRead": 4390,
+      "output": 331,
+      "model": "claude-haiku-5-5",
+      "answer": "A refrigerator keeps things cold by moving heat from inside the box to the outside, using a cycle of compressing and expanding a refrigerant. The refrigerant, a chemical that boils at very low temperatures, circulates through coils. Inside the fridge, liquid refrigerant evaporates in the evaporator coils, absorbing heat from the food and air around it. That vapor then travels to a compressor, which squeezes it, raising its pressure and temperature. The hot vapor releases its heat through the condenser coils, usually on the back or underside of the fridge, and condenses back into a liquid, which passes through an expansion valve that drops its pressure so the cycle can start again.\n\nThe key idea is that evaporation absorbs heat and condensation releases it. By controlling pressure, the fridge makes the refrigerant boil cold inside and condense hot outside, continuously pumping heat out of the interior. This is why the back of a fridge feels warm and why fridges need ventilation to dissipate the heat they remove."
+    },
+    {
+      "n": 14,
+      "question": "What does it mean when a file is zipped?",
+      "sent": 5095,
+      "uncached": 2,
+      "cacheWrite": 371,
+      "cacheRead": 4722,
+      "output": 259,
+      "model": "claude-haiku-5-5",
+      "answer": "When a file is zipped, it has been compressed and packaged into a ZIP archive, a container format that can hold one or many files and folders. Compression reduces the file size by finding and encoding repeated patterns more efficiently. For example, a text file with many repeated words can be stored using short codes that point back to earlier occurrences, so the same information takes up less space. The most common method in ZIP files is DEFLATE, which combines the LZ77 algorithm with Huffman coding.\n\nZipping makes files easier to store and send, since several files become one smaller package. The process is lossless, so when you unzip the archive, every byte is restored exactly as it was. ZIP archives can also be password-protected or encrypted, and they store metadata such as file names, timestamps, and folder structure so the original layout can be recreated."
+    },
+    {
+      "n": 15,
+      "question": "How do noise and light affect sleep?",
+      "sent": 5392,
+      "uncached": 2,
+      "cacheWrite": 298,
+      "cacheRead": 5092,
+      "output": 333,
+      "model": "claude-haiku-5-5",
+      "answer": "Noise and light both disrupt sleep by interfering with the brain's natural sleep-wake cycle, which is governed by the circadian rhythm. Light, especially blue-rich light from screens and bright indoor lighting, suppresses melatonin, the hormone that signals the body it's time to sleep. Light detected by specialized cells in the eyes reaches the brain's internal clock, delaying sleep onset and making it harder to fall asleep. Even dim light during the night can reduce sleep quality and shift the timing of the body's rhythms.\n\nNoise affects sleep through sudden or loud sounds that can trigger brief arousals, even if you don't fully wake up. These micro-awakenings fragment sleep and reduce time spent in deeper stages, leaving you feeling less rested. Steady, consistent sounds like a fan or white noise can mask disruptive noises and help some people sleep better. Using blackout curtains, an eye mask, earplugs, or a consistent sleep environment can reduce both problems."
+    },
+    {
+      "n": 16,
+      "question": "Why is the sea salty?",
+      "sent": 5760,
+      "uncached": 2,
+      "cacheWrite": 369,
+      "cacheRead": 5389,
+      "output": 241,
+      "model": "claude-haiku-5-5",
+      "answer": "The sea is salty because rivers constantly carry small amounts of dissolved minerals from the land into the ocean. Rain slightly acidified by carbon dioxide weathers rocks, dissolving minerals such as sodium, chloride, magnesium, calcium, and sulfate. Rivers deliver these ions to the sea, and over millions of years they have accumulated there.\n\nWater evaporates from the ocean, but the salts don't evaporate with it, so they stay behind and become more concentrated. Hydrothermal vents on the seafloor also release minerals into the water. Because the ions are continually added and only removed slowly through processes like sediment formation and sea spray, the ocean has reached an overall salinity of about 3.5 percent."
+    },
+    {
+      "n": 17,
+      "question": "How does contactless payment work?",
+      "sent": 6036,
+      "uncached": 2,
+      "cacheWrite": 277,
+      "cacheRead": 5757,
+      "output": 263,
+      "model": "claude-haiku-5-5",
+      "answer": "Contactless payment works using near-field communication (NFC), a short-range wireless technology that operates over a distance of only a few centimeters. Your card, phone, or smartwatch contains a small chip and an antenna. When you hold it near a payment terminal, the terminal's electromagnetic field powers the chip, allowing the two devices to exchange data without any physical contact or battery in the card.\n\nFor security, the chip doesn't send your actual card number. Instead, it generates a one-time token, a unique code for that transaction, along with a cryptogram that proves the token is valid. The bank verifies this and approves or declines the payment. Because each transaction uses a fresh code, intercepted data is useless for future purchases. Phones and watches add another layer by requiring biometric authentication or a passcode before the payment is authorized."
+    },
+    {
+      "n": 18,
+      "question": "What is a good way to learn a new language?",
+      "sent": 6337,
+      "uncached": 2,
+      "cacheWrite": 302,
+      "cacheRead": 6033,
+      "output": 219,
+      "model": "claude-haiku-5-5",
+      "answer": "Consistent, daily practice works better than occasional long study sessions. Aim for 15 to 30 minutes each day rather than cramming on weekends, since spaced repetition helps move words and grammar into long-term memory. Apps like Anki, which uses spaced repetition flashcards, can help you build vocabulary efficiently.\n\nFocus on real communication early on. Speaking, listening, and reading content you enjoy, such as podcasts, shows, or simple books written for learners, build understanding far better than memorizing grammar rules alone. Find a conversation partner through a language exchange app or a local group, and don't worry about making mistakes, since errors are a natural part of learning."
+    },
+    {
+      "n": 19,
+      "question": "How do touch screens sense a finger?",
+      "sent": 6594,
+      "uncached": 2,
+      "cacheWrite": 258,
+      "cacheRead": 6334,
+      "output": 291,
+      "model": "claude-haiku-5-5",
+      "answer": "Most modern phone and tablet screens use capacitive touch sensing. The screen is covered with a grid of transparent electrodes that carry a small, steady electrical charge, and they are arranged in rows and columns. Your body is conductive and holds a small charge of its own, so when your finger touches or hovers near the glass, it draws a tiny amount of charge away from the electrodes at that spot. A controller chip measures these small changes in capacitance across the grid and calculates the exact coordinates of each touch.\n\nBecause the sensing depends on electrical properties rather than pressure, the screen responds to light touches and can track multiple fingers at once. This is also why touch screens generally don't respond to gloves or a stylus unless it's specially designed to conduct electricity. Some screens use resistive sensing instead, which detects pressure by pushing two conductive layers together, but capacitive screens are far more common today."
+    },
+    {
+      "n": 20,
+      "question": "How do I boil an egg?",
+      "sent": 6920,
+      "uncached": 2,
+      "cacheWrite": 327,
+      "cacheRead": 6591,
+      "output": 249,
+      "model": "claude-haiku-5-5",
+      "answer": "Place the eggs in a single layer in a saucepan and cover them with cold water by about an inch. Bring the water to a rolling boil over medium-high heat, then turn off the heat, cover the pan, and let the eggs sit. For soft-boiled eggs with runny yolks, wait about 6 minutes; for medium yolks, about 8 minutes; and for fully hardened yolks, about 10 to 12 minutes.\n\nOnce the time is up, move the eggs immediately into a bowl of ice water for a few minutes. This stops the cooking, makes the shells easier to peel, and prevents the grayish ring that can form around hard-boiled yolks. Eggs straight from the fridge may need an extra minute, and larger eggs may need slightly longer."
+    }
+  ]
+}

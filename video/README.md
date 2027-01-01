@@ -10,6 +10,7 @@ Every video is code, built with [Remotion](https://www.remotion.dev/). When a vi
 | `src/lib/motion.ts` | Keyframes, jumps, landings and shakes |
 | `src/lib/Sounds.tsx` | Plays a sound so that it hits on an exact frame |
 | `scripts/get-sounds.mjs` | Adds sounds from the sound kit |
+| `scripts/mix.mjs` | Adds quiet background music to a rendered video, lower while someone speaks |
 | `scripts/preview.mjs` | Shows many frames on one page in seconds, without a full render |
 
 ## Use it
@@ -24,6 +25,10 @@ npm run render -- new-year-2027 out/new-year-2027.mp4             # the full vid
 node scripts/get-sounds.mjs                                       # list every sound in the kit
 ```
 
+The voice recordings are not in this repo. Without them, a video that has a voice shows an error for the missing sound. Remove its voice line in `Video.tsx` to play it without one.
+
 ## Credits
 
 The sounds in `public/sfx/kit/` are from [SFX Kit](https://github.com/wyzowl/sfx-kit) by Wyzowl, shared under CC0.
+
+Music: [Doodles](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/doodles-lofi-happy-mp3/) by HoliznaCC0, shared under CC0 1.0.

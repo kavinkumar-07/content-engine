@@ -1,0 +1,83 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": 3,
+  "questions": 20,
+  "long": {
+    "totalSentPerRun": [
+      78020,
+      89175,
+      83094
+    ],
+    "meanTotalSent": 83430,
+    "meanTotalOutput": 6148,
+    "meanCacheRead": 75827,
+    "meanCacheWrite": 7563,
+    "lastQuestionPerRun": [
+      6920,
+      8258,
+      7470
+    ],
+    "meanSentByQuestion": [
+      963,
+      1221,
+      1541,
+      1877,
+      2210,
+      2501,
+      2812,
+      3192,
+      3534,
+      3931,
+      4323,
+      4676,
+      5071,
+      5458,
+      5776,
+      6169,
+      6554,
+      6876,
+      7196,
+      7549
+    ]
+  },
+  "fresh": {
+    "totalSentPerRun": [
+      19299,
+      19299,
+      19299
+    ],
+    "meanTotalSent": 19299,
+    "meanTotalOutput": 5526,
+    "meanCacheRead": 0,
+    "meanCacheWrite": 19259,
+    "lastQuestionPerRun": [
+      963,
+      963,
+      963
+    ],
+    "meanSentByQuestion": [
+      963,
+      963,
+      962,
+      968,
+      962,
+      968,
+      964,
+      966,
+      964,
+      969,
+      969,
+      961,
+      966,
+      967,
+      966,
+      963,
+      963,
+      966,
+      966,
+      963
+    ]
+  },
+  "timesMoreInTotal": 4.32,
+  "timesMoreOnLastQuestion": 7.84
+}

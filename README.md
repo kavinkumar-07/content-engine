@@ -20,7 +20,7 @@ I take a question engineers argue about, measure the answer, and explain the res
 
 | # | Question | Status |
 |---|---|---|
-| 1 | Why does a long AI agent chat use more tokens than a fresh one? | Planned |
+| 1 | [Why does a long chat use more tokens than a fresh one?](experiments/01-long-chat-tokens/) | Measured, with a video |
 
 ## What's in this repo
 

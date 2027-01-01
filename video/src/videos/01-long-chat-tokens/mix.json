@@ -1,0 +1,7 @@
+{
+  "music": "doodles.mp3",
+  "start": 0,
+  "underVoice": -21,
+  "inPauses": -14,
+  "silent": [{ "line": "bye", "afterWord": 1, "from": 0.13, "to": 1.65 }]
+}
