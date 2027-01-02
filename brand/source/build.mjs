@@ -49,7 +49,8 @@ for (const outfit of outfits) save(`outfits/${outfit}.svg`, svg(1000, 1000, dres
 // ---- profile picture ----
 png.push(['profile/profile-picture.png', 1024, 1024, svg(1024, 1024, box(1024, 1024, c.sky) + at(205, 205, 614, logo()), 'Kay')]);
 
-// ---- banners: Kay asks, measures, explains, then celebrates ----
+// ---- banners ----
+const font = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&display=block">';
 const tokens = (width, y0, y1, bar, seed) => {
   let s = seed, out = '';
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -62,6 +63,7 @@ const tokens = (width, y0, y1, bar, seed) => {
   }
   return out;
 };
+// Kay asks, measures, explains, then celebrates
 const bars = [18, 30, 42, 66].map((h, i) => `<rect x="${112 + i * 17}" y="${92 - h}" width="12" height="${h}" fill="${i === 3 ? c.spark : c.white}"/>`).join('');
 const story = (x, floor, size, gap) => {
   const y = floor - size * 0.92;
@@ -70,13 +72,21 @@ const story = (x, floor, size, gap) => {
     at(x + gap * 2, y, size, bars + kay({ arm: 48, look: [1.5, 1] })) +
     at(x + gap * 3.45, y - size * 0.1, size, kay({ arm: -20, leg: -12, tilt: -8, mood: 'happy' }));
 };
-// LinkedIn: the profile photo covers the lower left, so that part stays empty.
-png.push(['profile/linkedin-banner.png', 1584, 396, svg(1584, 396, box(1584, 396, c.sky) + box(1584, 72, c.ink, 0, 324) + tokens(1584, 336, 396, 14, 11) + story(600, 324, 170, 212), 'Kavinkumar M')]);
+// LinkedIn: Kay didn't believe the sign. The profile photo covers the lower left, so that part stays empty.
+const sign = (x, y, size, t) => `<text x="${x}" y="${y}" font-family="Gabarito" font-weight="800" font-size="${size}" text-anchor="middle" fill="${c.ink}">${t}</text>`;
+const reach = { arm: 48, look: [-2.5, -3.5] };
+const hand = (fill, id) => `<mask id="${id}"><rect x="-20" y="-20" width="160" height="130" fill="#000"/>${kay({ ...reach, color: '#fff', eye: '#fff' })}</mask><g mask="url(#${id})">${box(40, 40, fill, 84, 28)}</g>`;
+const notHand = `<clipPath id="not-hand"><path clip-rule="evenodd" d="M-20 -20H160V110H-20ZM84.500 28H124V68H84.500Z"/></clipPath><g clip-path="url(#not-hand)">${kay(reach)}</g>`;
+const drips = `<rect x="89" y="54" width="3.600" height="17" rx="1.800" fill="${c.spark}"/><rect x="97" y="54" width="3.600" height="10" rx="1.800" fill="${c.spark}"/><circle cx="90.800" cy="78" r="2.300" fill="${c.spark}"/>`;
+const wetPaint = box(322, 324, c.spark, 1262) + `<g transform="rotate(-3 1386 84)">${box(190, 104, c.white, 1291, 32)}${sign(1386, 76, 42, 'WET')}${sign(1386, 117, 42, 'PAINT')}</g>` +
+  at(1103, 98.600, 245, hand(c.sky, 'print')) + at(985, 98.600, 245, notHand + hand(c.spark, 'hand') + drips);
+png.push(['profile/linkedin-banner.png', 1584, 396, `${font}<div style="position:relative;width:1584px;height:396px;background:${c.sky};color:${c.ink};font-family:Gabarito,sans-serif">
+<svg viewBox="0 0 1584 396" style="position:absolute;inset:0">${box(1584, 72, c.ink, 0, 324)}${tokens(1584, 336, 396, 14, 11)}${wetPaint}</svg>
+<div style="position:absolute;left:412px;top:100px;font-size:66px;line-height:1.06;font-weight:800;letter-spacing:-.02em">I test what<br>everyone assumes.</div></div>`]);
 // YouTube: phones only show the middle 1235 x 338 (x 407 to 1642, y 407 to 745).
 png.push(['profile/youtube-banner.png', 2048, 1152, svg(2048, 1152, box(2048, 1152, c.sky) + box(2048, 422, c.ink, 0, 730) + tokens(2048, 752, 1152, 30, 5) + name(432, 700, 64, c.ink) + story(880, 730, 126, 168), 'Kavinkumar M')]);
 
 // ---- link preview for this repo, set by hand in the GitHub settings ----
-const font = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&display=block">';
 png.push(['profile/github-preview.png', 1280, 640, `${font}<div style="position:relative;width:1280px;height:640px;background:${c.sky};color:${c.ink};font-family:Gabarito,sans-serif">
 <div style="position:absolute;left:80px;top:150px;width:660px"><div style="font-size:104px;line-height:.98;font-weight:800;letter-spacing:-.02em">Content Engine</div>
 <div style="font-size:38px;line-height:1.25;font-weight:500;margin-top:28px">Real engineering experiments, turned into short videos</div></div>
