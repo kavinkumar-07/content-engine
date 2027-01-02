@@ -34,6 +34,20 @@ About 91% of what the long chat sent was repeated text, billed at a tenth of the
 
 So here the long chat was the cheaper one. That depends on the setup: this tool saves each prompt for reuse, which costs more than normal input, and a new chat never gets to reuse it. Saved text also expires. Come back to a long chat after that, and the whole chat is billed at the higher rate again.
 
+## Does the effort setting change it?
+
+Yes. This model thinks before it answers, and effort sets how much. The thinking is hidden, but it counts as written tokens, and a long chat sends it again with every later question.
+
+The main test left effort unset, so the tool decided. Then the long chat was run again, 3 times each, at three levels:
+
+| Effort | Long chat, all 20 questions | Against 20 new chats | Egg question against a new chat |
+|---|---|---|---|
+| Low | 78,498 | 4.1 times | 7.2 times |
+| Medium | 84,767 | 4.4 times | 8.1 times |
+| High | 98,249 | 5.1 times | 9.5 times |
+
+The new chats were not run again for this. They never send back anything the model wrote, so effort should barely change them.
+
 ## What this does not prove
 
 - The gap depends on the number of questions and the length of the answers. A 5-question chat shows a small gap, and a chat with files or code shows a much bigger one.
@@ -44,6 +58,7 @@ So here the long chat was the cheaper one. That depends on the setup: this tool 
 ## Setup
 
 - Model: `claude-haiku-5-5`, through the Claude Code CLI 2.1.358, with tools and project settings turned off
+- Effort: not set in the main test. Low, medium and high in the extra runs (`results/run-*-long-<level>.json`, dated 2 January 2027)
 - Instruction: "You are a helpful assistant. Answer in two short paragraphs."
 - Date: 31 December 2026
 - Prices used, per million input tokens: $0.10 normal, $0.20 saved for reuse (one hour), $0.01 reused
@@ -56,4 +71,4 @@ You need Node 20 or newer and the Claude Code CLI, signed in. It makes 120 small
 node run.mjs
 ```
 
-Set `CLAUDE_BIN` to the full path if `claude` is not on your PATH. `node run.mjs summary` rebuilds the summary from the saved runs.
+Set `CLAUDE_BIN` to the full path if `claude` is not on your PATH. `node run.mjs summary` rebuilds the summary from the saved runs. `node run.mjs effort` repeats the long chat at each effort level.

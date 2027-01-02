@@ -3,16 +3,19 @@
 //   fresh: every question gets its own new chat
 // Needs Node 20+ and the Claude Code CLI, already signed in. Set CLAUDE_BIN if `claude` is not on your PATH.
 //   node run.mjs            runs everything (3 runs)
+//   node run.mjs effort     runs only the long chat, 3 times each at low, medium and high effort (how much the model thinks).
+//                           Name a level to run only that one: node run.mjs effort high
 //   node run.mjs summary    rebuilds results/summary.json from the saved runs
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const MODEL = 'claude-haiku-5-5';
 const SYSTEM = 'You are a helpful assistant. Answer in two short paragraphs.';
 const RUNS = 3;
+const EFFORTS = ['low', 'medium', 'high']; // the main test sets none of these, so the tool decides
 const here = import.meta.dirname;
 const questions = JSON.parse(readFileSync(join(here, 'questions.json'), 'utf8'));
 const emptyFolder = mkdtempSync(join(tmpdir(), 'long-chat-')); // so no project files are picked up
@@ -24,7 +27,7 @@ function call(question, extra) {
   const args = ['-p', question, '--model', MODEL, '--system-prompt', SYSTEM, '--output-format', 'json',
     '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', ...extra];
   return new Promise((resolve, reject) => {
-    const p = spawn(process.env.CLAUDE_BIN || 'claude', args, { cwd: emptyFolder, env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 90_000 });
+    const p = spawn(process.env.CLAUDE_BIN || 'claude', args, { cwd: emptyFolder, env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 240_000 });
     let out = '', err = '';
     p.stdout.on('data', (d) => (out += d));
     p.stderr.on('data', (d) => (err += d));
@@ -44,20 +47,22 @@ function call(question, extra) {
   });
 }
 
-async function ask(run, mode) {
+async function ask(run, mode, effort) {
   const calls = [];
   const id = randomUUID();
   for (const [i, question] of questions.entries()) {
     const extra = mode === 'fresh' ? ['--no-session-persistence'] : i === 0 ? ['--session-id', id] : ['--resume', id];
+    if (effort) extra.push('--effort', effort);
     calls.push({ n: i + 1, question, ...(await call(question, extra)) });
   }
-  const file = join(here, 'results', `run-${run}-${mode}.json`);
-  writeFileSync(file, JSON.stringify({ run, mode, date: new Date().toISOString().slice(0, 10), system: SYSTEM, calls }, null, 2) + '\n');
-  console.log(`run ${run} ${mode}: ${calls.reduce((t, c) => t + c.sent, 0)} tokens sent`);
+  const file = join(here, 'results', `run-${run}-${mode}${effort ? `-${effort}` : ''}.json`);
+  writeFileSync(file, JSON.stringify({ run, mode, ...(effort && { effort }), date: new Date().toISOString().slice(0, 10), system: SYSTEM, calls }, null, 2) + '\n');
+  console.log(`run ${run} ${mode}${effort ? ` ${effort}` : ''}: ${calls.reduce((t, c) => t + c.sent, 0)} tokens sent`);
 }
 
 function summary() {
   const load = (mode) => Array.from({ length: RUNS }, (_, i) => JSON.parse(readFileSync(join(here, 'results', `run-${i + 1}-${mode}.json`), 'utf8')).calls);
+  const efforts = EFFORTS.filter((e) => existsSync(join(here, 'results', `run-${RUNS}-long-${e}.json`)));
   const total = (calls, key) => calls.reduce((t, c) => t + c[key], 0);
   const mean = (list) => Math.round(list.reduce((a, b) => a + b, 0) / list.length);
   const side = (runs) => ({
@@ -73,12 +78,19 @@ function summary() {
   const s = { model: MODEL, runs: RUNS, questions: questions.length, long, fresh,
     timesMoreInTotal: +(long.meanTotalSent / fresh.meanTotalSent).toFixed(2),
     timesMoreOnLastQuestion: +(long.meanSentByQuestion.at(-1) / fresh.meanSentByQuestion.at(-1)).toFixed(2) };
+  // Compared with the same fresh runs: a fresh question never sends back what the model wrote, so effort barely changes it.
+  if (efforts.length) s.longByEffort = Object.fromEntries(efforts.map((e) => {
+    const { totalSentPerRun, meanTotalSent, meanTotalOutput, lastQuestionPerRun, meanSentByQuestion } = side(load(`long-${e}`));
+    return [e, { totalSentPerRun, meanTotalSent, meanTotalOutput, lastQuestionPerRun, timesMoreInTotal: +(meanTotalSent / fresh.meanTotalSent).toFixed(2), timesMoreOnLastQuestion: +(meanSentByQuestion.at(-1) / fresh.meanSentByQuestion.at(-1)).toFixed(2) }];
+  }));
   writeFileSync(join(here, 'results', 'summary.json'), JSON.stringify(s, null, 2) + '\n');
   console.log(JSON.stringify(s, null, 1));
 }
 
-if (process.argv[2] !== 'summary') {
-  const all = Array.from({ length: RUNS }, (_, i) => i + 1);
+const all = Array.from({ length: RUNS }, (_, i) => i + 1);
+if (process.argv[2] === 'effort') {
+  for (const e of process.argv[3] ? [process.argv[3]] : EFFORTS) await Promise.all(all.map((r) => ask(r, 'long', e)));
+} else if (process.argv[2] !== 'summary') {
   await Promise.all(all.map((r) => ask(r, 'long')));
   await Promise.all(all.map((r) => ask(r, 'fresh')));
 }

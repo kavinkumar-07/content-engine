@@ -79,5 +79,55 @@
     ]
   },
   "timesMoreInTotal": 4.32,
-  "timesMoreOnLastQuestion": 7.84
+  "timesMoreOnLastQuestion": 7.84,
+  "longByEffort": {
+    "low": {
+      "totalSentPerRun": [
+        78145,
+        79643,
+        77706
+      ],
+      "meanTotalSent": 78498,
+      "meanTotalOutput": 5561,
+      "lastQuestionPerRun": [
+        7007,
+        7122,
+        6800
+      ],
+      "timesMoreInTotal": 4.07,
+      "timesMoreOnLastQuestion": 7.24
+    },
+    "medium": {
+      "totalSentPerRun": [
+        84260,
+        86214,
+        83827
+      ],
+      "meanTotalSent": 84767,
+      "meanTotalOutput": 6385,
+      "lastQuestionPerRun": [
+        7744,
+        7766,
+        7832
+      ],
+      "timesMoreInTotal": 4.39,
+      "timesMoreOnLastQuestion": 8.08
+    },
+    "high": {
+      "totalSentPerRun": [
+        109804,
+        89105,
+        95838
+      ],
+      "meanTotalSent": 98249,
+      "meanTotalOutput": 7902,
+      "lastQuestionPerRun": [
+        9961,
+        8469,
+        9157
+      ],
+      "timesMoreInTotal": 5.09,
+      "timesMoreOnLastQuestion": 9.55
+    }
+  }
 }
